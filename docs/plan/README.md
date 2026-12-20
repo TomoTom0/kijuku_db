@@ -6,7 +6,7 @@ kijuku_db の開発 phase、現 phase、各 phase の完了条件、次 phase �
 
 ## 表記
 
-- 「PR題 TASK-n」: PR タイトル・changelog・docs が参照する過去の task ID。n <= 114 は共有 tm (共有 checkout `/home/muse-shared/work/app/media/kijuku_db` の `.git/task-memory.json`。この checkout で `tm list -a` を実行すると 118 件) に同一 task として実在する。記録が無いのは n >= 155 の 9 番号 (155・158・159・161・168・170・174・199・228) のみで、その内容は PR・docs でのみ確認できる (扱いは現 tm TASK-117)。worktree 配下では tm の data file が worktree 直下の `task-memory.json` に置かれて `tm list -a` が空になるため、共有 tm は共有 checkout で読む。
+- 「PR題 TASK-n」: PR タイトル・changelog・docs が参照する過去の task ID。n <= 114 は共有 tm (共有 checkout `/home/muse-shared/work/app/media/kijuku_db` の `.git/task-memory.json`。この checkout で `tm list -a` を実行すると ID が連番で 2026-12-21 時点の TASK-1〜123 まで並ぶ) に同一 task として実在する。PR題が参照する n >= 135 は共有 tm に記録が無く、PR タイトル・changelog・docs では TASK-135・136・138・155・158・159・161・168・170・174・177・186・199・207〜214・218〜224・228 の 29 番号が該当し、内容は PR・docs でのみ確認できる。この他に PR 本文・commit message・source code の注釈にも共有 tm に記録が無い番号への参照が 16 番号ある (一覧は現 tm TASK-117 の body)。共有 tm に記録が無い番号の扱いは現 tm TASK-117 で確認する。worktree 配下では tm の data file が worktree 直下の `task-memory.json` に置かれて `tm list -a` が空になるため、共有 tm は共有 checkout で読む。
 - 「現 tm TASK-n」: 共有 tm に実在する task を指す表記で、この文書では PR #71 で起票した TASK-116〜118 に使う。PR題 TASK-n と区別するため「現 tm」を付けるが、n <= 114 は PR題 TASK-n と同一の task なので番号の重複は無い。
 
 ## 1. 現 phase
@@ -59,7 +59,7 @@ kijuku_db の開発 phase、現 phase、各 phase の完了条件、次 phase �
 | 残件 | 状態 | ID・根拠 |
 |---|---|---|
 | 次 phase の定義 (README の「今後の開発予定」は一般的項目のみ) | 不明 | 現 tm TASK-116 |
-| PR題 TASK-n (n >= 155 の 9 番号) が共有 tm に記録が無い理由と phase 根拠の正本の確定 | 要確認 | 現 tm TASK-117 |
+| PR題 TASK-n (共有 tm に記録が無い 29 番号。この他に PR 本文・commit message・source code の注釈のみが参照する 16 番号。「表記」を参照) が共有 tm に記録が無い理由と phase 根拠の正本の確定 | 要確認 | 現 tm TASK-117 |
 | 各 phase の完了条件・完了ゲートの明文化 | 未着手 | 現 tm TASK-118 |
 | 未 release の修正 (update-exist の detail_file が死んだパスを返す件) の release | 未 release | `changelog/unreleased.md`、PR題 TASK-113 |
 | `docs/dev/feature/` に記録のある未対応の負債・改善案 ([`improvement-update-exist-temp-file-cleanup.md`](../dev/feature/improvement-update-exist-temp-file-cleanup.md)、[`test-migration-atomicity.md`](../dev/feature/test-migration-atomicity.md)、[`test-thumbnail-path-di.md`](../dev/feature/test-thumbnail-path-di.md)、[`refactor-copy-db-online-delegation.md`](../dev/feature/refactor-copy-db-online-delegation.md)、[`design-db-protection-interpretations.md`](../dev/feature/design-db-protection-interpretations.md)、[`security-password-hash-algorithm.md`](../dev/feature/security-password-hash-algorithm.md)) | 各文書の記載が正 | `docs/dev/feature/` 各文書 (状態は各文書が正。この表では重複して管理しない) |
