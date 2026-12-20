@@ -30,6 +30,8 @@ kijuku_db の開発 phase、現 phase、各 phase の完了条件、次 phase �
 | v0.3.x 保守 | docs 全面更新、uuid 取得 API、bulk_load・Web GUI サーバーのテスト、backup 取りこぼし修正 | 進行中 (現 phase)。v0.3.3・v0.3.4 release 済み、0.3.5 未 release | `changelog/v0.3.3.md`・`v0.3.4.md`・`unreleased.md`、PR #60〜#70 |
 | 次 phase | 不明 | 不明 | 現 tm TASK-1 |
 
+なお PR #7 は「v0.6.0」、PR #43 は「v0.5.x 系統合」と題するが、release changelog は v0.2.0 から始まり version 体系との対応は不明 (現 tm TASK-2)。
+
 ## 3. 各 phase の完了条件
 
 条件は changelog・設計文書・PR の記録から読み取れるものだけを書く。
@@ -57,7 +59,7 @@ kijuku_db の開発 phase、現 phase、各 phase の完了条件、次 phase �
 | 残件 | 状態 | ID・根拠 |
 |---|---|---|
 | 次 phase の定義 (README の「今後の開発予定」は一般的項目のみ) | 不明 | 現 tm TASK-1 |
-| PR題 TASK-1〜114 の tm 記録が無い理由と phase 根拠の正本の確定 | 要確認 | 現 tm TASK-2 |
+| PR題 TASK (TASK-1〜228 など、PR・changelog が参照する番号) の tm 記録が無い理由と phase 根拠の正本の確定 | 要確認 | 現 tm TASK-2 |
 | 各 phase の完了条件・完了ゲートの明文化 | 未着手 | 現 tm TASK-3 |
 | 未 release の修正 (update-exist の detail_file が死んだパスを返す件) の release | 未 release | `changelog/unreleased.md`、PR題 TASK-113 |
 | update-exist 一時ファイルの自動削除 | 未対応 (low) | `dev/feature/improvement-update-exist-temp-file-cleanup.md`、PR題 TASK-199 |

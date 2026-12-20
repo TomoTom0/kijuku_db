@@ -26,9 +26,9 @@
       "id": "TASK-2",
       "status": "todo",
       "version": "tbd",
-      "goal": "PR/changelog が参照する TASK-1〜114 の tm 記録が無い理由と、phase 根拠の正本を確定する",
+      "goal": "PR/changelog が参照する TASK (TASK-1〜228 など) の tm 記録が無い理由と、phase 根拠の正本を確定する",
       "order": "2",
-      "summary": "kijuku_db: tm 記録欠落(PR題の TASK-1〜114 が tm に無い)の扱い確認",
+      "summary": "kijuku_db: tm 記録欠落(PR題の TASK 番号が tm に無い)の扱い確認",
       "bodies": [
         {
           "text": "このworktreeで tm list -a が空。docs/plan/README.md は PR・changelog・docs の記録のみを根拠にした。別 DB に存在するなら phase 表の根拠へ追記する。",
