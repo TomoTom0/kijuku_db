@@ -1,0 +1,70 @@
+{
+  "tasks": [
+    {
+      "id": "TASK-1",
+      "status": "todo",
+      "version": "tbd",
+      "goal": "次 phase の名称・範囲・完了条件を owner が確定し docs/plan/README.md に反映する",
+      "order": "1",
+      "summary": "kijuku_db: 次 phase の定義 (docs/plan/README.md)",
+      "bodies": [
+        {
+          "text": "docs/plan/README.md 作成時(Item 344)に、記録(tm/PR/docs)から次 phase が確定できなかった。README の今後の開発予定は一般的項目のみ。",
+          "created_at": "2026-12-20T03:45:48.195Z"
+        }
+      ],
+      "files": {
+        "read": [],
+        "edit": []
+      },
+      "created_at": "2026-12-20T03:45:48.195Z",
+      "updated_at": "2026-12-20T03:45:48.195Z",
+      "created_commit": "7863e0b",
+      "updated_commit": "7863e0b"
+    },
+    {
+      "id": "TASK-2",
+      "status": "todo",
+      "version": "tbd",
+      "goal": "PR/changelog が参照する TASK-1〜114 の tm 記録が無い理由と、phase 根拠の正本を確定する",
+      "order": "2",
+      "summary": "kijuku_db: tm 記録欠落(PR題の TASK-1〜114 が tm に無い)の扱い確認",
+      "bodies": [
+        {
+          "text": "このworktreeで tm list -a が空。docs/plan/README.md は PR・changelog・docs の記録のみを根拠にした。別 DB に存在するなら phase 表の根拠へ追記する。",
+          "created_at": "2026-12-20T03:45:49.258Z"
+        }
+      ],
+      "files": {
+        "read": [],
+        "edit": []
+      },
+      "created_at": "2026-12-20T03:45:49.258Z",
+      "updated_at": "2026-12-20T03:45:49.258Z",
+      "created_commit": "7863e0b",
+      "updated_commit": "7863e0b"
+    },
+    {
+      "id": "TASK-3",
+      "status": "todo",
+      "version": "tbd",
+      "goal": "phase ごとの完了条件・完了ゲートを文書化し docs/plan/README.md に反映する",
+      "order": "3",
+      "summary": "kijuku_db: 各 phase の完了条件の明文化",
+      "bodies": [
+        {
+          "text": "v0.2.0〜v0.3.x は release changelog が完了記録だが、開始時の完了条件は記録に無い(不明)。",
+          "created_at": "2026-12-20T03:45:49.289Z"
+        }
+      ],
+      "files": {
+        "read": [],
+        "edit": []
+      },
+      "created_at": "2026-12-20T03:45:49.289Z",
+      "updated_at": "2026-12-20T03:45:49.289Z",
+      "created_commit": "7863e0b",
+      "updated_commit": "7863e0b"
+    }
+  ]
+}

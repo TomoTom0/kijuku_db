@@ -1,0 +1,76 @@
+# 開発計画 (phase 一覧)
+
+kijuku_db の開発 phase、現 phase、各 phase の完了条件、次 phase への残件を 1 か所にまとめる。
+根拠は merge 済み PR (#1〜#70)、`docs/changelog/`、`docs/design/`、`docs/dev/feature/`、現在の tm の記録だけ。
+記録から確定できない点は「不明」と書き、tm に起票する。作業履歴や経緯はここに書かない (tm の body へ)。
+
+## 表記
+
+- 「PR題 TASK-n」: PR タイトル・changelog・docs が参照する過去の task ID。現在の tm には該当 task が無く (`tm list -a` が空)、内容は PR・docs でのみ確認できる。
+- 「現 tm TASK-n」: 現在の tm に実在する task。番号が PR題 TASK-n と重複するため、必ず「現 tm」を付けて区別する (扱いは現 tm TASK-2)。
+
+## 1. 現 phase
+
+**v0.3.x の保守・品質整備 phase (最新 release は v0.3.4、dev の version は 0.3.5)。次 phase は未定義。** (2026-12-20 時点)
+
+- 根拠: v0.3.0 (本番 DB 保護・CLI Rust 単一化・監査ログ) が release 済みで、その後の PR #60〜#70 (docs 全面更新・uuid 取得・bulk_load テスト・Web GUI テスト・backup 取りこぼし修正・負債 doc 棚卸し) はすべて v0.3.x 内の機能追加・修正・テスト・docs。open PR は無い。
+- `docs/changelog/unreleased.md` に未 release の修正 (PR題 TASK-113) があり、v0.3.5 としての release は未実施。
+- 次 phase の有無・内容は不明 (現 tm TASK-1)。
+
+## 2. phase 一覧
+
+| phase | 内容 | 状態 | 根拠 |
+|---|---|---|---|
+| 設計・初期構築 | 設計検討、DB セットアップ、SDK 利用ガイド、CLI docs 参照機能 | 完了 | `docs/design/init/`、PR #1〜#2 |
+| SDK 基盤 | Rust/TS SDK、バックアップ・リモート接続、Cargo workspace | 完了 | PR #3〜#8、#12、#13 |
+| 検索・属性拡充 | MediaFilter 拡張 (OR・部分一致・uuid 列・多段ソート)、タグ集計、update-exist、id_in | 完了 | PR #15〜#29 |
+| バックアップ v2・CLI 統合 | backup v2、CLI/Remote へのバックアップ組込、thumbnail、タイムアウト・リトライ、getDistinctValues、content-hash | 完了 | PR #30〜#46 |
+| v0.2.0 | async バックエンド抽象化 (`KijukuBackend`)、D1 バックエンド、ローカル→D1 bulk-load | release 済み (2026-06-24) | `changelog/v0.2.0.md`、PR #47〜#51 |
+| v0.3.0 | 本番 DB 保護 (prod/stg・promote-only)、CLI の Rust 単一化 (Node.js 版廃止)、監査ログ、バックアップ復元判断支援 | release 済み (2026-07-31) | `changelog/v0.3.0.md`、`design/db-protection.md`、PR #52〜#59 |
+| v0.3.x 保守 | docs 全面更新、uuid 取得 API、bulk_load・Web GUI サーバーのテスト、backup 取りこぼし修正 | 進行中 (現 phase)。v0.3.3・v0.3.4 release 済み、0.3.5 未 release | `changelog/v0.3.3.md`・`v0.3.4.md`・`unreleased.md`、PR #60〜#70 |
+| 次 phase | 不明 | 不明 | 現 tm TASK-1 |
+
+## 3. 各 phase の完了条件
+
+条件は changelog・設計文書・PR の記録から読み取れるものだけを書く。
+
+### 設計・初期構築 〜 バックアップ v2・CLI 統合
+
+- 完了条件の明文化は不明 (現 tm TASK-3)。PR の merge が完了の記録。
+
+### v0.2.0・v0.3.0
+
+- 開始時の完了条件の明文化は不明 (現 tm TASK-3)。release changelog (`v0.2.0.md`・`v0.3.0.md`) への記載と version 更新が完了の記録。
+- v0.3.0 の本番 DB 保護は設計書 `docs/design/db-protection.md` が目的と構成 (構造的保護・操作階層化・システム gate) を定義している。実装との照合で見つかった解釈の余地は `docs/dev/feature/design-db-protection-interpretations.md` に D1〜D4 として記録されている。
+
+### v0.3.x 保守 (現 phase)
+
+- 完了条件の明文化は不明 (現 tm TASK-3)。
+- 記録から読み取れる区切り: `docs/changelog/unreleased.md` の内容が release (version 更新と changelog の `vX.Y.Z.md` 化) されること。
+
+### 全 phase 共通の完了ゲート
+
+- phase ごとの完了ゲート (レビュー承認・検証基準) を定めた文書は見当たらない。不明 (現 tm TASK-3)。
+
+## 4. 次 phase への残件
+
+| 残件 | 状態 | ID・根拠 |
+|---|---|---|
+| 次 phase の定義 (README の「今後の開発予定」は一般的項目のみ) | 不明 | 現 tm TASK-1 |
+| PR題 TASK-1〜114 の tm 記録が無い理由と phase 根拠の正本の確定 | 要確認 | 現 tm TASK-2 |
+| 各 phase の完了条件・完了ゲートの明文化 | 未着手 | 現 tm TASK-3 |
+| 未 release の修正 (update-exist の detail_file が死んだパスを返す件) の release | 未 release | `changelog/unreleased.md`、PR題 TASK-113 |
+| update-exist 一時ファイルの自動削除 | 未対応 (low) | `dev/feature/improvement-update-exist-temp-file-cleanup.md`、PR題 TASK-199 |
+| migration v4/v5 原子性 (失敗注入 rollback) のテスト | 未実装 | `dev/feature/test-migration-atomicity.md`、PR題 TASK-51 |
+| thumbnail パスの DI テスト | 未対応 | `dev/feature/test-thumbnail-path-di.md`、PR題 TASK-14 |
+| `copy_db_online` の委譲整理 | 未対応 | `dev/feature/refactor-copy-db-online-delegation.md`、PR題 TASK-49・50 |
+| DB 保護設計の解釈の余地 D1〜D4 (D4: Rust CLI に promote サブコマンドが無い、medium) | 未対応 | `dev/feature/design-db-protection-interpretations.md`、PR題 TASK-64 |
+| パスワードハッシュ方式 (SHA-256・ソルト無し) の改善 | 未対応 | `dev/feature/security-password-hash-algorithm.md` |
+| 今後の開発予定 (パフォーマンス最適化・エラーハンドリング強化・Web GUI の HTTPS 対応・セッション永続化) | 時期・範囲は不明 | `README.md`「今後の開発予定」、現 tm TASK-1 |
+
+解決済みで残件に含めないもの: backup の close 後取りこぼし (PR #68)、Remote のタグ一括取得 (PR #56)、CLI コンテキスト構造体 (PR #56)、CLI backup テストの共有 dir 競合 (PR #56) (いずれも `docs/dev/feature/` に解決済みと記載)。
+
+## 5. 更新方針
+
+- phase の状態・完了条件・残件が変わったら、同じ PR でこの文書を更新する (`docs/README.md` 索引の更新方針に従う)。
+- 記録から確定できない点は推測で埋めず「不明」と書いて tm に起票する。

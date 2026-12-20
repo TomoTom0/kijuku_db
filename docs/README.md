@@ -31,6 +31,8 @@ docs/
 │   ├── content-hash.md        # content hash（ファイル内容ベース同定）設計
 │   ├── init/                  # 初期設計ドキュメント
 │   └── update-exist*.md       # update-exist機能の設計
+├── plan/
+│   └── README.md              # 開発 phase 一覧・現 phase・完了条件・次 phase への残件
 ├── dev/
 │   └── feature/               # 技術的負債・将来の改善案
 ├── examples/
@@ -66,6 +68,7 @@ docs/
 | `docs/examples/ts-sdk/` | TypeScript SDKのサンプルコードが古くなった時 |
 | `docs/design/decisions.md` | 重要な設計判断を行った時 |
 | `docs/dev/feature/` | PRレビューで即対応しない技術的負債を記録する時 |
+| `docs/plan/README.md` | phase の状態・完了条件・残件が変わった時（release・phase 切替・負債の解決や新規記録） |
 
 ## 更新不要なケース
 
