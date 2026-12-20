@@ -6,14 +6,14 @@ kijuku_db の開発 phase、現 phase、各 phase の完了条件、次 phase �
 
 ## 表記
 
-- 「PR題 TASK-n」: PR タイトル・changelog・docs が参照する過去の task ID。現在の tm には該当 task が無く (`tm list -a` が空)、内容は PR・docs でのみ確認できる。
-- 「現 tm TASK-n」: 現在の tm に実在する task。番号が PR題 TASK-n と重複するため、必ず「現 tm」を付けて区別する (扱いは現 tm TASK-117)。
+- 「PR題 TASK-n」: PR タイトル・changelog・docs が参照する過去の task ID。n <= 114 は共有 tm (共有 checkout `/home/muse-shared/work/app/media/kijuku_db` の `.git/task-memory.json`。この checkout で `tm list -a` を実行すると 118 件) に同一 task として実在する。記録が無いのは n >= 155 の 9 番号 (155・158・159・161・168・170・174・199・228) のみで、その内容は PR・docs でのみ確認できる (扱いは現 tm TASK-117)。worktree 配下では tm の data file が worktree 直下の `task-memory.json` に置かれて `tm list -a` が空になるため、共有 tm は共有 checkout で読む。
+- 「現 tm TASK-n」: 共有 tm に実在する task を指す表記で、この文書では PR #71 で起票した TASK-116〜118 に使う。PR題 TASK-n と区別するため「現 tm」を付けるが、n <= 114 は PR題 TASK-n と同一の task なので番号の重複は無い。
 
 ## 1. 現 phase
 
 **v0.3.x の保守・品質整備 phase (最新 release は v0.3.4、dev の version は 0.3.5)。次 phase は未定義。** (2026-12-20 時点)
 
-- 根拠: v0.3.0 (本番 DB 保護・CLI Rust 単一化・監査ログ) が release 済みで、その後の PR #60〜#70 (docs 全面更新・uuid 取得・bulk_load テスト・Web GUI テスト・backup 取りこぼし修正・負債 doc 棚卸し) はすべて v0.3.x 内の機能追加・修正・テスト・docs。open PR は無い。
+- 根拠: v0.3.0 (本番 DB 保護・CLI Rust 単一化・監査ログ) が release 済みで、その後の PR #60〜#70 (docs 全面更新・uuid 取得・bulk_load テスト・Web GUI テスト・backup 取りこぼし修正・負債 doc 棚卸し) はすべて v0.3.x 内の機能追加・修正・テスト・docs。open PR は本 PR (#71) のみ。
 - `docs/changelog/unreleased.md` に未 release の修正 (PR題 TASK-113) があり、v0.3.5 としての release は未実施。
 - 次 phase の有無・内容は不明 (現 tm TASK-116)。
 
@@ -59,10 +59,10 @@ kijuku_db の開発 phase、現 phase、各 phase の完了条件、次 phase �
 | 残件 | 状態 | ID・根拠 |
 |---|---|---|
 | 次 phase の定義 (README の「今後の開発予定」は一般的項目のみ) | 不明 | 現 tm TASK-116 |
-| PR題 TASK (TASK-1〜228 など、PR・changelog が参照する番号) の tm 記録が無い理由と phase 根拠の正本の確定 | 要確認 | 現 tm TASK-117 |
+| PR題 TASK-n (n >= 155 の 9 番号) が共有 tm に記録が無い理由と phase 根拠の正本の確定 | 要確認 | 現 tm TASK-117 |
 | 各 phase の完了条件・完了ゲートの明文化 | 未着手 | 現 tm TASK-118 |
 | 未 release の修正 (update-exist の detail_file が死んだパスを返す件) の release | 未 release | `changelog/unreleased.md`、PR題 TASK-113 |
-| `docs/dev/feature/` に記録のある未対応の負債・改善案 (update-exist 一時ファイルの自動削除、migration v4/v5 原子性のテスト、thumbnail パスの DI テスト、`copy_db_online` の委譲整理、DB 保護設計の解釈 D1〜D4、パスワードハッシュ方式の改善) | 各文書の記載が正 | `docs/dev/feature/` 各文書 (状態は各文書が正。この表では重複して管理しない) |
+| `docs/dev/feature/` に記録のある未対応の負債・改善案 ([`improvement-update-exist-temp-file-cleanup.md`](../dev/feature/improvement-update-exist-temp-file-cleanup.md)、[`test-migration-atomicity.md`](../dev/feature/test-migration-atomicity.md)、[`test-thumbnail-path-di.md`](../dev/feature/test-thumbnail-path-di.md)、[`refactor-copy-db-online-delegation.md`](../dev/feature/refactor-copy-db-online-delegation.md)、[`design-db-protection-interpretations.md`](../dev/feature/design-db-protection-interpretations.md)、[`security-password-hash-algorithm.md`](../dev/feature/security-password-hash-algorithm.md)) | 各文書の記載が正 | `docs/dev/feature/` 各文書 (状態は各文書が正。この表では重複して管理しない) |
 | 今後の開発予定 (パフォーマンス最適化・エラーハンドリング強化・Web GUI の HTTPS 対応・セッション永続化) | 時期・範囲は不明 | `README.md`「今後の開発予定」、現 tm TASK-116 |
 
 解決済みかどうかも `docs/dev/feature/` 各文書の記載が正とし、解決済みのものはこの表に載せない。
