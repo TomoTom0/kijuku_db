@@ -4,9 +4,9 @@
 
 ## Added
 
-## Changed
+- 開発 phase 一覧・現 phase・各 phase の完了条件・次 phase への残件をまとめた `docs/plan/README.md` を追加し、`docs/README.md` の索引に載せた。記録から確定できない点（次 phase の定義・完了条件の明文化・過去 TASK の tm 記録欠落）は「不明」と書いて現 tm の TASK-116・117・118 に起票した
 
-- 開発 phase 一覧・現 phase・各 phase の完了条件・次 phase への残件をまとめた `docs/plan/README.md` を追加し、`docs/README.md` の索引に載せた。記録から確定できない点（次 phase の定義・完了条件の明文化・過去 TASK の tm 記録欠落）は「不明」と書いて現 tm の TASK-1・2・3 に起票した
+## Changed
 
 ## Fixed
 
